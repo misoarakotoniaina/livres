@@ -53,3 +53,10 @@ LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
 LEFT JOIN emprunt em    ON em.id_exemplaire = ex.id_exemplaire
 GROUP BY l.id_livre, l.titre
 HAVING COUNT(em.id_emprunt) = 0;
+
+-- 9. Les auteurs qui ont écrit ou co-écrit au moins deux livres
+SELECT a.id_auteur, a.nom, a.prenom, COUNT(*) AS nb_livres
+FROM auteur a
+JOIN ecrire ec ON ec.id_auteur = a.id_auteur
+GROUP BY a.id_auteur, a.nom, a.prenom
+HAVING COUNT(*) >= 2;
