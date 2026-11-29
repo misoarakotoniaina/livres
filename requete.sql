@@ -8,3 +8,10 @@ ORDER BY annee_parution ASC;
 SELECT id_adherent, nom, prenom, email
 FROM adherent
 WHERE email ILIKE 'm%';
+
+-- 3. Les emprunts effectués en octobre 2026
+SELECT id_emprunt, date_emprunt, date_retour_prevue, date_retour
+FROM emprunt
+WHERE date_emprunt >= DATE '2026-10-01'
+AND date_emprunt <  DATE '2026-11-01'
+ORDER BY date_emprunt;
