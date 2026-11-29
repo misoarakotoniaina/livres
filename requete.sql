@@ -22,3 +22,11 @@ FROM exemplaire ex
 JOIN livre l ON l.id_livre = ex.id_livre
 JOIN categorie c ON c.id_categorie = l.id_categorie
 WHERE ex.etat = 'mauvais';
+
+-- 5. Les livres d'Albert Camus avec leur catégorie
+SELECT l.titre, c.libelle AS categorie
+FROM auteur a
+JOIN ecrire ec ON ec.id_auteur = a.id_auteur
+JOIN livre l ON l.id_livre = ec.id_livre
+JOIN categorie c ON c.id_categorie = l.id_categorie
+WHERE a.nom ILIKE 'Camus';
