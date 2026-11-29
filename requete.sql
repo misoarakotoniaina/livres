@@ -15,3 +15,10 @@ FROM emprunt
 WHERE date_emprunt >= DATE '2026-10-01'
 AND date_emprunt <  DATE '2026-11-01'
 ORDER BY date_emprunt;
+
+-- 4. Le code-barres, le titre du livre et la catégorie de chaue exemplaire
+SELECT ex.code_barre, l.titre, c.libelle AS categorie
+FROM exemplaire ex
+JOIN livre l ON l.id_livre = ex.id_livre
+JOIN categorie c ON c.id_categorie = l.id_categorie
+WHERE ex.etat = 'mauvais';
