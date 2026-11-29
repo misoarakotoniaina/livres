@@ -40,7 +40,7 @@ JOIN livre l ON l.id_livre = ex.id_livre
 WHERE a.nom ILIKE 'Rasoanaivo' AND a.prenom ILIKE 'Lova'
 ORDER BY em.date_emprunt DESC;
 
--- 7. 
+-- 7. Les filleuls d'Andrianina Rakotomalala
 SELECT f.id_adherent, f.nom, f.prenom
 FROM adherent f
 JOIN adherent p ON p.id_adherent = f.id_parrain
