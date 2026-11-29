@@ -69,3 +69,11 @@ JOIN emprunt em ON em.id_exemplaire = ex.id_exemplaire
 GROUP BY l.id_livre, l.titre
 ORDER BY nb_emprunts DESC
 LIMIT 5;
+
+-- 11. le nombre d'emprunts rendus après la date prévue de chaque adherent
+SELECT a.id_adherent, a.nom, a.prenom, COUNT(*) AS nb_retards
+FROM adherent a
+JOIN emprunt em ON em.id_adherent = a.id_adherent
+WHERE em.date_retour > em.date_retour_prevue
+GROUP BY a.id_adherent, a.nom, a.prenom
+ORDER BY nb_retards DESC;
