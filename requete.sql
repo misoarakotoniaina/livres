@@ -60,3 +60,12 @@ FROM auteur a
 JOIN ecrire ec ON ec.id_auteur = a.id_auteur
 GROUP BY a.id_auteur, a.nom, a.prenom
 HAVING COUNT(*) >= 2;
+
+-- 10. Les cinq livres les plus empruntés
+SELECT l.titre, COUNT(em.id_emprunt) AS nb_emprunts
+FROM livre l
+JOIN exemplaire ex ON ex.id_livre = l.id_livre
+JOIN emprunt em ON em.id_exemplaire = ex.id_exemplaire
+GROUP BY l.id_livre, l.titre
+ORDER BY nb_emprunts DESC
+LIMIT 5;
