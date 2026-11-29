@@ -77,3 +77,10 @@ JOIN emprunt em ON em.id_adherent = a.id_adherent
 WHERE em.date_retour > em.date_retour_prevue
 GROUP BY a.id_adherent, a.nom, a.prenom
 ORDER BY nb_retards DESC;
+
+-- 12. Le nombre de filleuls de chaque parrain 
+SELECT p.id_adherent, p.nom, p.prenom, COUNT(f.id_adherent) AS nb_filleuls
+FROM adherent p
+JOIN adherent f ON f.id_parrain = p.id_adherent
+GROUP BY p.id_adherent, p.nom, p.prenom;
+
