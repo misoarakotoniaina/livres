@@ -30,3 +30,12 @@ JOIN ecrire ec ON ec.id_auteur = a.id_auteur
 JOIN livre l ON l.id_livre = ec.id_livre
 JOIN categorie c ON c.id_categorie = l.id_categorie
 WHERE a.nom ILIKE 'Camus';
+
+-- 6. L'historique des emprunts de Lova Rasoanaivo
+SELECT em.date_emprunt, l.titre, em.date_retour
+FROM adherent a
+JOIN emprunt em ON em.id_adherent = a.id_adherent
+JOIN exemplaire ex ON ex.id_exemplaire = em.id_exemplaire
+JOIN livre l ON l.id_livre = ex.id_livre
+WHERE a.nom ILIKE 'Rasoanaivo' AND a.prenom ILIKE 'Lova'
+ORDER BY em.date_emprunt DESC;
