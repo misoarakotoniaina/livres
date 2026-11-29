@@ -84,3 +84,21 @@ FROM adherent p
 JOIN adherent f ON f.id_parrain = p.id_adherent
 GROUP BY p.id_adherent, p.nom, p.prenom;
 
+-- 14. Les adhérents qui ont actuellement plus d'un emprunt en cours
+SELECT a.id_adherent, a.nom, a.prenom, COUNT(*) AS nb_emprunts_en_cours
+FROM adherent a
+JOIN emprunt em ON em.id_adherent = a.id_adherent
+WHERE em.date_retour IS NULL
+GROUP BY a.id_adherent, a.nom, a.prenom
+HAVING COUNT(*) > 1;
+
+-- 15. Le nombre de livres, le nombre d'exemplaires et le nombre total d'emprunts de chaque categorie
+SELECT c.libelle AS categorie,
+    COUNT(DISTINCT l.id_livre)       AS nb_livres,
+    COUNT(DISTINCT ex.id_exemplaire) AS nb_exemplaires,
+    COUNT(DISTINCT em.id_emprunt)    AS nb_emprunts
+FROM categorie c
+LEFT JOIN livre l       ON l.id_categorie = c.id_categorie
+LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
+LEFT JOIN emprunt em    ON em.id_exemplaire = ex.id_exemplaire
+GROUP BY c.id_categorie, c.libelle;
