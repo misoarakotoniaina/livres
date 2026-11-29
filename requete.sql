@@ -45,3 +45,11 @@ SELECT f.id_adherent, f.nom, f.prenom
 FROM adherent f
 JOIN adherent p ON p.id_adherent = f.id_parrain
 WHERE p.nom ILIKE 'Rakotomalala' AND p.prenom ILIKE 'Andrianina';
+
+-- 8. Les livres qui n'ont jamais été empruntés
+SELECT l.id_livre, l.titre
+FROM livre l
+LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
+LEFT JOIN emprunt em    ON em.id_exemplaire = ex.id_exemplaire
+GROUP BY l.id_livre, l.titre
+HAVING COUNT(em.id_emprunt) = 0;
